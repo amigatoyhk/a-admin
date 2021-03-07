@@ -2,7 +2,7 @@ app.controller('LoginController',function($scope,$state,$http,$localStorage,md5,
    
 
     $scope.login = function(){
-   console.log($scope.app.host);
+  //  console.log($scope.app.host);
         $scope.authError = "";
        //var authdata = Base64.encode($scope.user.username + ':' + $scope.user.password);
        var passwords=md5.createHash($scope.user.password);
