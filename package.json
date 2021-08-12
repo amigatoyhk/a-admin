@@ -46,7 +46,11 @@
   "scripts": {
     "dev": "gulp serve",
     "build": "gulp serve:dist",
-    "postinstall": "bower install"
+    "postinstall": "bower install",
+    "preinstall": "npx npm-force-resolutions"
+  },
+  "resolutions": {
+    "graceful-fs": "^4.2.4"
   },
   "dependencies": {
     "angular-material": "^1.1.8"
