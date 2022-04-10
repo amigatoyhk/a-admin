@@ -10,6 +10,7 @@ var $ = require('gulp-load-plugins')();
 
 var wiredep = require('wiredep').stream;
 var _ = require('lodash');
+const { Console } = require('console');
 
 gulp.task('styles-reload', ['styles'], function () {
   return buildStyles()
@@ -42,6 +43,8 @@ var buildStyles = function () {
   var injectOptions = {
     transform: function (filePath) {
       filePath = filePath.replace(conf.paths.src + '/sass/', '');
+      // console.log("46");
+      // console.log(filePath);
       return '@import "' + filePath + '";';
     },
     starttag: '// injector',
