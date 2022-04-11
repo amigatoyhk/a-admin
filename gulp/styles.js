@@ -3,6 +3,7 @@
 var path = require('path');
 var gulp = require('gulp');
 var conf = require('./conf');
+const debug = require('gulp-debug');
 
 var browserSync = require('browser-sync');
 
@@ -11,6 +12,7 @@ var $ = require('gulp-load-plugins')();
 var wiredep = require('wiredep').stream;
 var _ = require('lodash');
 const { Console } = require('console');
+
 
 gulp.task('styles-reload', ['styles'], function () {
   return buildStyles()
@@ -39,10 +41,15 @@ var buildStyles = function () {
     '!' + path.join(conf.paths.src, '/sass/404.scss'),
     '!' + path.join(conf.paths.src, '/sass/auth.scss')
   ], {read: false});
+  var injectFilesnew=gulp.src([path.join(conf.paths.src, '/sass/**/_*.scss')]);
 
   var injectOptions = {
     transform: function (filePath) {
+      // console.log("45****************************************");
+      console.log(filePath);
       filePath = filePath.replace(conf.paths.src + '/sass/', '');
+      // console.log("48****************************************");
+      console.log(filePath);
       // console.log("46");
       // console.log(filePath);
       return '@import "' + filePath + '";';
@@ -52,10 +59,14 @@ var buildStyles = function () {
     addRootSlash: false
   };
 
+
   return gulp.src([
     path.join(conf.paths.src, '/sass/main.scss')
   ])
+    //.pipe($.inject(injectFiles, injectOptions))
     .pipe($.inject(injectFiles, injectOptions))
+    .pipe(debug())
+    .pipe(debug({title: 'check file:'}))
     .pipe(wiredep(_.extend({}, conf.wiredep)))
     .pipe($.sourcemaps.init())
     .pipe($.sass(sassOptions)).on('error', conf.errorHandler('Sass'))
