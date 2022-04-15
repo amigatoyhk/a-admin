@@ -18,6 +18,6 @@ wrench.readdirSyncRecursive('./gulp').filter(function(file) {
  *  Default task clean temporaries directories and launch the
  *  main optimization build task
  */
-gulp.task('default', ['clean'], function () {
+gulp.task('default', gulp.series('clean', function () {
   gulp.start('build');
-});
+}));

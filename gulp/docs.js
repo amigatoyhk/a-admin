@@ -8,7 +8,7 @@ gulp.task('wintersmith-generate', $.shell.task([
   'wintersmith build'
 ], { cwd: 'docs' }));
 
-gulp.task('deploy-docs', ['wintersmith-generate'], function() {
+gulp.task('deploy-docs', gulp.series('wintersmith-generate', function() {
   return gulp.src('./docs/build/**/*')
       .pipe($.ghPages());
-});
+}));

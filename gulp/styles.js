@@ -3,6 +3,9 @@
 var path = require('path');
 var gulp = require('gulp');
 var conf = require('./conf');
+require('./inject');
+// require('./watch');
+
 const debug = require('gulp-debug');
 
 var browserSync = require('browser-sync');
@@ -13,15 +16,16 @@ var wiredep = require('wiredep').stream;
 var _ = require('lodash');
 const { Console } = require('console');
 
-
-gulp.task('styles-reload', ['styles'], function () {
-  return buildStyles()
-    .pipe(browserSync.stream());
-});
-
 gulp.task('styles', function () {
   return buildStyles();
 });
+
+gulp.task('styles-reload', gulp.series('styles', function () {
+  return buildStyles()
+    .pipe(browserSync.stream());
+}));
+
+
 
 gulp.task('stylesAuth', function () {
   return buildSingleScss(path.join(conf.paths.src, '/sass/auth.scss'));
