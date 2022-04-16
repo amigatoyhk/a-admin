@@ -34,7 +34,9 @@ var buildStyles = function () {
   };
 
   var injectFiles = gulp.src([
+   //path.join(conf.paths.src, '/alone/*'),
     path.join(conf.paths.src, '/sass/**/_*.scss'),
+    //path.join(conf.paths.src, '/sass/app/_*.scss'),
     '!' + path.join(conf.paths.src, '/sass/theme/conf/**/*.scss'),
     '!' + path.join(conf.paths.src, '/sass/404.scss'),
     '!' + path.join(conf.paths.src, '/sass/auth.scss')
@@ -42,9 +44,9 @@ var buildStyles = function () {
 
   var injectOptions = {
     transform: function (filePath) {
-      filePath = filePath.replace(conf.paths.src + '/sass/', '');
-      // console.log("46");
-      // console.log(filePath);
+      console.log("46");
+      console.log(filePath);
+      filePath = filePath.replace(conf.paths.src + '/sass/', '');      
       return '@import "' + filePath + '";';
     },
     starttag: '// injector',
