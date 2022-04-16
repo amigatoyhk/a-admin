@@ -3,6 +3,7 @@
 var path = require('path');
 var gulp = require('gulp');
 var conf = require('./conf');
+//var debug = require('gulp-debug');
 
 var browserSync = require('browser-sync');
 
@@ -42,9 +43,19 @@ var buildStyles = function () {
     '!' + path.join(conf.paths.src, '/sass/auth.scss')
   ], {read: false});
 
+
+  var injectFilesnew= gulp.src(
+      ['./src/sass/**/**','./src/sass/theme/**']
+    //path.join(conf.paths.src, '/sass/app/**.scss')
+    // [
+    //   path.join(conf.paths.src, '/sass/app/_alerts.scss'),
+    //   path.join(conf.paths.src, '/sass/app/_buttonsPage.scss'),
+    // ]
+    , {read: false}
+    );
+
   var injectOptions = {
     transform: function (filePath) {
-      console.log("46");
       console.log(filePath);
       filePath = filePath.replace(conf.paths.src + '/sass/', '');      
       return '@import "' + filePath + '";';
@@ -57,7 +68,18 @@ var buildStyles = function () {
   return gulp.src([
     path.join(conf.paths.src, '/sass/main.scss')
   ])
-    .pipe($.inject(injectFiles, injectOptions))
+    //.pipe($.inject(injectFilesnew, injectOptions))
+    //.pipe(debug())
+    .pipe($.inject(gulp.src([path.join(conf.paths.src, '/sass/app/**/*.scss')], {read: false})
+    ,{
+      transform: function (filepath) {
+        //if (filepath.slice(-5) === '.docx') {
+          console.log('<li><a href="' + filepath + '">' + filepath + '</a></li>');
+        //}
+        // Use the default transform as fallback:
+        return $.inject.transform.apply($.inject.transform, arguments);
+      }
+    }))
     .pipe(wiredep(_.extend({}, conf.wiredep)))
     .pipe($.sourcemaps.init())
     .pipe($.sass(sassOptions)).on('error', conf.errorHandler('Sass'))
