@@ -1,3 +1,4 @@
+@use "sass:color";
 $hover: 24;
 .btn:focus, .btn:active:focus, .btn.active:focus,
 .btn.focus, .btn:active.focus, .btn.active.focus {
@@ -26,19 +27,19 @@ $hover: 24;
   &.disabled.focus, &[disabled].focus, fieldset[disabled] &.focus, &.disabled:active,
   &[disabled]:active, fieldset[disabled] &:active, &.disabled.active, &[disabled].active,
   fieldset[disabled] &.active {
-    @include styleButton($color, $borderColor + $hover/2);
+    @include styleButton($color, adjust-hue($borderColor , ($hover/2)));
     &:hover {
       transform: none;
     }
   }
 
   &:hover, &:focus, &.focus, &:active, &.active {
-    @include styleButton($color, $borderColor - $hover);
+    @include styleButton($color, adjust-hue($borderColor ,- $hover));
   }
 }
 
 @mixin openDropdownButton($color, $dark-color) {
-  @include styleButton($color, $color - $hover);
+  @include styleButton($color, adjust-hue($color ,- $hover));
   background-color: $dark-color;
   border-color: $dark-color;
 }
@@ -129,9 +130,9 @@ button.btn.btn-inverse {
 }
 
 @mixin buttonGroupColor($color) {
-  border-color: $color - $hover/2;
+  border-color: adjust-hue($color, - ($hover/2));
   &:hover {
-    border-color: $color - $hover;
+    border-color: adjust-hue($color, - $hover);
   }
 }
 
