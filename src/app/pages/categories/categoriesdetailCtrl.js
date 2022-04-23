@@ -5,11 +5,11 @@
 (function() {
 	'use strict';
 
-	angular.module('BlurAdmin.pages.images')
-		.controller('ImagesdetailCtrl', ImagesdetailCtrl);
+	angular.module('BlurAdmin.pages.categories')
+		.controller('CategoriesdetailCtrl', CategoriesdetailCtrl);
 	/** @ngInject */
-	function ImagesdetailCtrl($scope, $filter, $localStorage, ImagesService, imagemodels, FileUploader, $http, Upload, $timeout,$state) {
-		$scope.detail = imagemodels.data;
+	function CategoriesdetailCtrl($scope, $filter, $localStorage, CategoriesService, categoriesmodels, FileUploader, $http, Upload, $timeout,$state) {
+		$scope.detail = categoriesmodels.data;
 		var auth = $localStorage.auth;
 		var uploader = $scope.uploader = new FileUploader({ //图片上传插件
 			url: $localStorage.fileapi,
@@ -37,11 +37,11 @@
 			console.log(status);
 			if (response.status) {
 
-				$scope.detail.full_url = response.data.url;
-				$scope.detail.image = response.data.path;
+				$scope.detail.categories_full_image = response.data.url;
+				$scope.detail.categories_image = response.data.path;
 
 			} else {
-				console.log('error');
+				console.error(response.msg);
 				layer.alert(response.msg);
 			}
 		};

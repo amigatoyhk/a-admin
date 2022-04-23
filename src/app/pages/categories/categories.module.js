@@ -30,13 +30,13 @@
           },
         }).state('categories.detail', {
           url: '/detail/:id',
-          templateUrl: 'app/pages/categories/widgets/imagesDetail.html',
+          templateUrl: 'app/pages/categories/widgets/categoriesDetail.html',
           title: 'Detail',
           controller: 'CategoriesdetailCtrl', 
           resolve: {
-            imagemodels:function($stateParams,ImagesService){
+            categoriesmodels:function($stateParams,CategoriesService){
               
-              return ImagesService.getimage($stateParams.id);
+              return CategoriesService.getcategories($stateParams.id);
             },
           }       
         }).state('categories.create',{

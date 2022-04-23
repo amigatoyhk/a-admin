@@ -2,14 +2,14 @@
  * @author v.lugovsky
  * created on 16.12.2015
  */
-(function() {
+(function () {
   'use strict';
 
-  angular.module('BlurAdmin.pages.images')
-    .controller('ImagesCtrl', ImagesCtrl);
+  angular.module('BlurAdmin.pages.categories')
+    .controller('CategoriesCtrl', CategoriesCtrl);
 
   /** @ngInject */
-  function ImagesCtrl($scope, $filter, editableOptions, editableThemes, ImagesService) {
+  function CategoriesCtrl($scope, $filter, editableOptions, editableThemes, CategoriesService) {
     // ProductService.getproductlist().then(function(result){
     // //$scope.productlist=result;
     // },function(error){
@@ -31,7 +31,7 @@
       var start = pagination.start || 0; // This is NOT the page number, but the index of item in the list that you want to use to display the table.
       var number = pagination.number || 10; // Number of entries showed per page.
 
-      ImagesService.getimagelist(start, number, tableState).then(function(result) {
+      CategoriesService.getcategorieslist(start, number, tableState).then(function (result) {
 
         if (result.status) {
 
@@ -42,17 +42,17 @@
         }
       });
     };
-    this.removeitem = function(row) {
+    this.removeitem = function (row) {
       var index = ctrl.displayed.indexOf(row);
-        if (index === -1) {
-           return;
-        }
-        layer.load(1);
-      ImagesService.deleteimage(row.id).then(function(result) {
+      if (index === -1) {
+        return;
+      }
+      layer.load(1);
+      CategoriesService.deletecategories(row.id).then(function (result) {
         layer.closeAll('loading');
         if (result.status) {
           layer.msg('delete success');
-         ctrl.displayed.splice(index, 1);
+          ctrl.displayed.splice(index, 1);
         } else {
           layer.alert(result.msg);
         }

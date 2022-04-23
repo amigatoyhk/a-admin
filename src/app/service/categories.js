@@ -74,11 +74,11 @@
         
         var deferred = $q.defer();
         var promise = deferred.promise;
-        var data = $.param({
-          id: id
-        });
+        // var data = $.param({
+        //   id: id
+        // });
 
-        $http.post(apphost + "/categories/getdetail/", data)
+        $http.get(apphost + "/categories/getdetail/?id="+id)
           .success(function(data) {
             // var result = [];
             // for(var i = 0; i < data.length; i++){
@@ -96,12 +96,12 @@
         return promise;
 
       };
-      var getimagesmodel = function() {
+      var getcategoriesmodel = function() {
         var model = {};
         model.data = {};
         return model;
       };
-      var deleteimage=function(id){
+      var deletecategories=function(id){
        
         var deferred = $q.defer();
         var promise = deferred.promise;
@@ -131,8 +131,8 @@
       return {
         getcategorieslist: getcategorieslist,
         getcategories: getcategories,
-       getimagesmodel: getimagesmodel,
-       deleteimage:deleteimage,
+        getcategoriesmodel: getcategoriesmodel,
+        deletecategories:deletecategories,
       };
 
     }]);
