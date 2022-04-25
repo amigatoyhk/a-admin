@@ -11,6 +11,7 @@
 	function CategoriesdetailCtrl($scope, $filter, $localStorage, CategoriesService, categoriesmodels, FileUploader, $http, Upload, $timeout,$state) {
 		$scope.detail = categoriesmodels.data;
 		var auth = $localStorage.auth;
+		//catagories image uploader
 		var uploader = $scope.uploader = new FileUploader({ //图片上传插件
 			url: $localStorage.fileapi,
 			alias: 'file',
@@ -50,7 +51,46 @@
 			uploader.showtable = false;
 			console.info('onCompleteAll');
 		};
+		//catagories app image uploader
+		var appimguploader = $scope.appimguploader = new FileUploader({ //图片上传插件
+			url: $localStorage.fileapi,
+			alias: 'file',
+			headers: {
+				'Authorization': auth
+			},
+			autoUpload: true
+		});
+		appimguploader.showtable = false;
+		appimguploader.filters.push({ //图片上传过滤器
+			name: 'imageFilter',
+			fn: function(item /*{File|FileLikeObject}*/ , options) {
+				var type = '|' + item.type.slice(item.type.lastIndexOf('/') + 1) + '|';
+				return '|jpg|png|jpeg|bmp|gif|'.indexOf(type) !== -1;
+			}
+		});
 
+		appimguploader.onAfterAddingFile = function(fileItem) {
+			//console.info('onAfterAddingFile', fileItem);
+			appimguploader.showtable = true;
+		};
+		appimguploader.onCompleteItem = function(fileItem, response, status, headers) {
+			console.info('onCompleteItem', fileItem, response, status, headers);
+			console.log(status);
+			if (response.status) {
+
+				$scope.detail.app_full_image = response.data.url;
+				$scope.detail.categories_app_image = response.data.path;
+
+			} else {
+				console.error(response.msg);
+				layer.alert(response.msg);
+			}
+		};
+		appimguploader.onCompleteAll = function() {
+			appimguploader.clearQueue(); //清除上传队列
+			appimguploader.showtable = false;
+			console.info('onCompleteAll');
+		};
 		/**
 		 * 提交表单
 		 * @Author    Robert      Zeng
@@ -64,7 +104,7 @@
 			layer.load(1);
 			$http({
 					method: 'POST',
-					url: $scope.app.host + "/images/save/",
+					url: $scope.app.host + "/Categories/save",
 					data: $.param($scope.detail), // pass in data as strings
 
 					headers: {
@@ -79,7 +119,7 @@
 						$scope.detail.id = data.data;
 						// if not successful, bind errors to error variables
 						layer.alert('Update success');
-						$state.go('images.list');
+						$state.go('categories.list');
 					} else {
 						// if successful, bind success message to message
 						layer.alert(data.msg);
