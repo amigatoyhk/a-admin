@@ -8,7 +8,7 @@
 	angular.module('BlurAdmin.pages.categories')
 		.controller('CategoriesdetailCtrl', CategoriesdetailCtrl);
 	/** @ngInject */
-	function CategoriesdetailCtrl($scope, $filter, $localStorage, CategoriesService, categoriesmodels, FileUploader, $http, Upload, $timeout,$state) {
+	function CategoriesdetailCtrl($scope, $filter, $localStorage, CategoriesService, categoriesmodels, FileUploader, $http, Upload, $timeout,$state,cateloguelist) {
 		$scope.detail = categoriesmodels.data;
 		var auth = $localStorage.auth;
 		//catagories image uploader
@@ -86,6 +86,18 @@
 				layer.alert(response.msg);
 			}
 		};
+		
+		
+		
+		
+		var b={categories_id:0,categories_name:'Top parent'};
+		cateloguelist.data.unshift(b);
+		$scope.cateloguelist = cateloguelist.data;
+		
+		if(!$scope.detail.categories_id){
+			console.log("create categories");
+			$scope.detail.parent_id=$scope.cateloguelist[0].categories_id;
+		}
 		appimguploader.onCompleteAll = function() {
 			appimguploader.clearQueue(); //清除上传队列
 			appimguploader.showtable = false;

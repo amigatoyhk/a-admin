@@ -38,6 +38,9 @@
               
               return CategoriesService.getcategories($stateParams.id);
             },
+            cateloguelist:function(ProductService){
+              return ProductService.getcateloguelist();
+            }
           }       
         }).state('categories.create',{
           url: '/create/', 
@@ -48,8 +51,11 @@
           },
           controller: 'CategoriesdetailCtrl',
           resolve: {
-            imagemodels:function($stateParams,ImagesService){
-             return ImagesService.getimagesmodel();
+            categoriesmodels:function($stateParams,CategoriesService){
+             return CategoriesService.getcategoriesmodel();
+            },
+            cateloguelist:function(ProductService){
+              return ProductService.getcateloguelist();
             }
           } 
         });

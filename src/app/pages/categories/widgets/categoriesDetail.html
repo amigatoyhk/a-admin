@@ -58,6 +58,14 @@
   <input id="flag" name="flag" placeholder="Flag" class="form-control input-md"  type="text" ng-model="detail.flag" />    
   </div>
 </div> -->
+<!-- Select Basic -->
+<div class="form-group">
+  <label class="col-md-2 control-label" for="product_categorie">Parent CATEGORY</label>
+  <div class="col-md-8">
+    <select id="parent_id" name="parent_id" class="form-control" ng-options="value.categories_id as value.categories_name group by value.parent for (key,value) in cateloguelist" ng-model="detail.parent_id">
+    </select>
+  </div>
+</div>
 
 <div class="form-group">
    <label class="col-md-2 control-label" for="singlebutton">Categories image<span class="requirspan">*</span></label>

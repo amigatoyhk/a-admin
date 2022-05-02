@@ -30,10 +30,12 @@
 <div class="form-group">
   <label class="col-md-2 control-label" for="type">WORKER TYPE</label>
   <div class="col-md-8">
-    <select id="type" name="type" class="form-control" ng-model="detail.type">
+    <select id="type" name="type" class="form-control" ng-model="detail.type" >
     <option value="">--管理员类型--</option>
     <option ng-repeat="(key,value) in workertypelist" value="{{key}}" ng-selected="key==detail.type">{{value}}</option>
     </select>
+   
+  
   </div>
 </div>
 
