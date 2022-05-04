@@ -8,8 +8,9 @@
 	angular.module('BlurAdmin.pages.images')
 		.controller('ImagesdetailCtrl', ImagesdetailCtrl);
 	/** @ngInject */
-	function ImagesdetailCtrl($scope, $filter, $localStorage, ImagesService, imagemodels, FileUploader, $http, Upload, $timeout,$state) {
+	function ImagesdetailCtrl($scope, $filter, $localStorage, ImagesService, imagemodels, FileUploader, $http, Upload, $timeout,$state,imageflag) {
 		$scope.detail = imagemodels.data;
+		$scope.imageflaglist=imageflag.data;
 		var auth = $localStorage.auth;
 		var uploader = $scope.uploader = new FileUploader({ //图片上传插件
 			url: $localStorage.fileapi,

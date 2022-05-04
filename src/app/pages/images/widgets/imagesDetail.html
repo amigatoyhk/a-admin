@@ -47,13 +47,32 @@
   <input id="alt" name="alt" placeholder="Alt" class="form-control input-md"  type="text" ng-model="detail.alt" />    
   </div>
 </div>
+<div class="form-group">
+  <label class="col-md-2 control-label" for="type">Type <span class="requirspan">*</span></label>  
+  <div class="col-md-8">
+  <input id="type" name="type" placeholder="Type" class="form-control input-md"  type="text" ng-model="detail.type" />    
+  </div>
+</div>
 
   <!-- Text input-->
-<div class="form-group">
+<!-- <div class="form-group">
   <label class="col-md-2 control-label" for="alt">Flag <span class="requirspan">*</span></label>  
   <div class="col-md-8">
   <input id="flag" name="flag" placeholder="Flag" class="form-control input-md"  type="text" ng-model="detail.flag" />    
   </div>
+</div> -->
+
+<div class="form-group">
+  <label class="col-md-2 control-label" for="flag">Flag</label>
+  <div class="col-md-8">
+    <select id="flag" name="flag" class="form-control" ng-options="item for item in imageflaglist" ng-model="detail.flag">
+    </select>
+  </div>
+</div>
+<div class="form-group">
+  index-slide:Home page image rotation in PC</br>
+  index_block:bloc ad in PC</br>
+  app_image: ad in mobile app's home</br>
 </div>
 
 <div class="form-group">

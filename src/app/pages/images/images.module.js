@@ -41,6 +41,10 @@
               
               return ImagesService.getimage($stateParams.id);
             },
+            imageflag:function($stateParams,ImagesService){
+              
+              return ImagesService.getimageflag();
+            }
           }       
         }).state('images.create',{
           url: '/create/', 
@@ -53,6 +57,10 @@
           resolve: {
             imagemodels:function($stateParams,ImagesService){
              return ImagesService.getimagesmodel();
+            },
+            imageflag:function($stateParams,ImagesService){
+              
+              return ImagesService.getimageflag();
             }
           } 
         });
