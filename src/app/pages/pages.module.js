@@ -21,6 +21,7 @@
       'BlurAdmin.pages.loginout',
       'BlurAdmin.pages.workers',
       'BlurAdmin.pages.bucketimages',
+      'BlurAdmin.pages.categories',
     ])
     .config(routeConfig);
   bluradmin.run(function($rootScope, $http, $state, $stateParams, $localStorage, $window) {

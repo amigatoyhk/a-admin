@@ -11,7 +11,8 @@
 		
 		$scope.detail = workermodels.data;
 		
-		$scope.workertypelist = workertypelist.data;
+		$scope.workertypelist = workermodels.data.typelist;
+		$scope.allgroups = workermodels.data.grouplist;
 		$scope.allgroups = allgroups.data;
 		$scope.allmenus = allmenus.data;
 		$scope.allper=allpersm.data;

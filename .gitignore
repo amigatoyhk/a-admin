@@ -54,3 +54,4 @@ build
 /release
 /bower_components
 /src/env.json
+.history/

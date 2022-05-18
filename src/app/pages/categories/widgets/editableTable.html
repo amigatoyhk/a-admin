@@ -1,0 +1,43 @@
+<div class="horizontal-scroll" ng-controller="CategoriesCtrl as mc">
+  <table class="table table-hover" st-pipe="mc.callServer" st-table="mc.displayed">
+    <thead>
+    <tr class="sortable">
+      <th class="table-id">#</th>
+      <th st-sort="categories_id">Categories ID</th>
+      <th st-sort="categories_name">Name</th>
+      <th>Image</th>
+      <th st-sort="categories_status">Status</th>      
+    </tr>
+    <tr><th colspan="7"><input st-search="" class="form-control" placeholder="global search ..." type="text"/></th></tr>
+    </thead>
+    <tbody ng-show="!mc.isLoading">
+<tr ng-repeat="row in mc.displayed">
+    <td>{{$index+1}}</td>
+    <td>{{row.categories_id}}</td>
+    <td>{{row.categories_name}}</td>
+    <td><img ng-src="{{row.categories_full_image}}" class="img-thumbnail hundeimg" /></td>
+    <td>{{row.categories_status==1 && 'ON'||'OFF'}}</td>
+   
+
+    <td><div class="buttons">
+        <a class="btn btn-primary editable-table-button btn-xs" ui-sref="categories.detail({id:row.categories_id})">Edit</a>
+        <button class="btn btn-danger editable-table-button btn-xs" ng-click="mc.removeitem(row)">Delete</button>
+      </div></td>
+  </tr>
+    
+    </tbody>
+    <tbody ng-show="mc.isLoading">
+  <tr>
+    <td colspan="4" class="text-center">Loading ... </td>
+  </tr>
+  </tbody>
+  <tfoot>
+  <tr>
+    <td class="text-center" st-pagination="" st-items-by-page="10" colspan="4">
+    </td>
+  </tr>
+  </tfoot>
+
+
+  </table>
+</div>

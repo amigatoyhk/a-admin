@@ -126,6 +126,22 @@
           });
         return promise;
       };
+      var getimageflag=function(){
+        var deferred = $q.defer();
+        var promise = deferred.promise;
+       
+
+        $http.get(apphost + "/Images/getFlagtype/")
+          .success(function(data) {         
+            deferred.resolve(
+              data
+            );
+          })
+          .error(function(error) {
+            deferred.reject(error);
+          });
+        return promise;
+      }
 
 
       return {
@@ -133,6 +149,7 @@
         getimage: getimage,
        getimagesmodel: getimagesmodel,
        deleteimage:deleteimage,
+       getimageflag:getimageflag
       };
 
     }]);
