@@ -80,12 +80,7 @@
 
         $http.get(apphost + "/categories/getdetail/?id="+id)
           .success(function(data) {
-            // var result = [];
-            // for(var i = 0; i < data.length; i++){
-            //     result.push(data[i].user);
-            //     progress = (i+1)/data.length * 100;
-            //     deferred.notify(progress);
-            // }
+      
             deferred.resolve(
               data
             );
@@ -126,13 +121,28 @@
           });
         return promise;
       };
-
+      var getallcatetree = function() {
+        var deferred = $q.defer();
+        var promise = deferred.promise;
+        $http.get(apphost + "/categories/getCateloguetree")
+          .success(function(data) {
+      
+            deferred.resolve(
+              data
+            );
+          })
+          .error(function(error) {
+            deferred.reject(error);
+          });
+        return promise;
+      }
 
       return {
         getcategorieslist: getcategorieslist,
         getcategories: getcategories,
         getcategoriesmodel: getcategoriesmodel,
         deletecategories:deletecategories,
+        getallcatetree:getallcatetree
       };
 
     }]);
