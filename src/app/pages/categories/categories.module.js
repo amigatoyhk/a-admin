@@ -23,7 +23,7 @@
           },
         }).state('categories.list', {
           url: '/list',
-          templateUrl: 'app/pages/categories/smart/tables.html',
+          templateUrl: 'app/pages/categories/widgets/categoriesTree.html',
           title: 'List',
           sidebarMeta: {
             order: 100,
