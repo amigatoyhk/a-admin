@@ -7,16 +7,7 @@
 
   angular.module('BlurAdmin.pages.categories')
     .controller('CategoriesCtrl', CategoriesCtrl).component("addModal", {
-      template: `<div class="modal-body">
-        <form name="addForm">
-          <div class="form-group" ng-class="{'has-error': !addForm.newName.$valid}">
-            <label for="newName">Название</label>
-            <input class="form-control" ng-model="$ctrl.name" name="newName" id="newName" ng-required="true" />
-          </div>
-          <button class="btn btn-default" ng-click="$ctrl.ok()" ng-disabled="!addForm.$valid">Ok</button>
-          <button class="btn btn-default" ng-click="$ctrl.cancel()">Cancel</button>
-        </form>
-      </div>`,
+      template: ``,
       bindings: {
         close: "&",
         dismiss: "&"
