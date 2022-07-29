@@ -39,6 +39,7 @@
 		$scope.config = {
 			serverUrl: $localStorage.ueapi,
 			auth: auth,
+			catchRemoteImageEnable:true
 		};
 
 		$scope.ready = function(editor) { //编辑器加载完毕
