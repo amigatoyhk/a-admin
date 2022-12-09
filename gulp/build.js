@@ -49,9 +49,10 @@ gulp.task('html', ['inject', 'partials'], function () {
     .pipe(jsFilter)
     .pipe($.sourcemaps.init())
     .pipe($.ngAnnotate())
-    // .pipe(babel({
-    //   presets: ['es2015']
-    // }))
+    .pipe(babel({
+      presets: ['@babel/preset-env'],
+      plugins: ['@babel/proposal-class-properties']
+    })).on('error', conf.errorHandler('Babel'))
     .pipe($.uglify({ preserveComments: $.uglifySaveLicense })).on('error', conf.errorHandler('Uglify'))
     .pipe($.sourcemaps.write('maps'))
     .pipe(jsFilter.restore)
