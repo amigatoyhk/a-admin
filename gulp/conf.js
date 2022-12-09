@@ -37,6 +37,7 @@ exports.errorHandler = function(title) {
 
   return function(err) {
     gutil.log(gutil.colors.red('[' + title + ']'), err.toString());
+    console.log(err);
     this.emit('end');
   };
 };
