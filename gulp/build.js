@@ -3,8 +3,8 @@
 var path = require('path');
 var gulp = require('gulp');
 var conf = require('./conf');
-var babel = require('gulp-babel'),
-uglify = require('gulp-uglify');
+var babel = require('gulp-babel');
+var uglify = require('gulp-uglify');
 
 
 var $ = require('gulp-load-plugins')({
