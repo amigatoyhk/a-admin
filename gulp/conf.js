@@ -36,7 +36,7 @@ exports.errorHandler = function(title) {
   'use strict';
 
   return function(err) {
-    gutil.log(gutil.colors.red('[' + title + ']'), err.toString());
+    gutil.log(gutil.colors.red('[' + title + ']'), err.toString(),{ showStack: true });
     console.log(err);
     this.emit('end');
   };
