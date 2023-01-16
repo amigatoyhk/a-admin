@@ -1,0 +1,89 @@
+<form class="form-horizontal" ng-submit="processForm()">
+<fieldset>
+
+
+  <!-- Text input-->
+<div class="form-group">
+  <label class="col-md-2 control-label" for="customer_email">Customer Email</label>  
+  <div class="col-md-8">
+    <label class=" control-label">
+{{detail.customers_email_address}} 
+</label> 
+  </div>
+</div>
+
+ <!-- Text input-->
+ <div class="form-group">
+  <label class="col-md-2 control-label" for="customer_name">Customer Name</label>  
+  <div class="col-md-8">
+    <label class=" control-label">
+{{detail.customers_firstname}}  {{detail.customers_lastname}} 
+</label> 
+  </div>
+</div>
+
+  <!-- Text input-->
+<div class="form-group">
+  <label class="col-md-2 control-label" for="name">Require quantity </label>  
+  <div class="col-md-8">
+    <label class=" control-label">
+      {{detail.quantity}} 
+      </label>    
+  </div>
+</div>
+ 
+ <!-- Text input-->
+ <div class="form-group">
+  <label class="col-md-2 control-label" for="products_name">Products Name</label>  
+  <div class="col-md-8">
+    <label class=" control-label">
+      {{detail.products_name}} 
+      </label>    
+  </div>
+</div>
+
+<!-- Text input-->
+<div class="form-group">
+  <label class="col-md-2 control-label" for="products_model">Products Model</label>  
+  <div class="col-md-8">
+    <label class=" control-label">
+      {{detail.products_model}} 
+      </label>    
+  </div>
+</div>
+
+
+<div class="form-group">
+  <label class="col-md-2 control-label" for="record_time">Record Time</label>  
+  <div class="col-md-8">
+    <label class=" control-label">
+      {{detail.record_time}} 
+      </label>    
+  </div>
+</div>
+
+<div class="form-group">
+  <label class="col-md-2 control-label" for="comment">Comment</label>  
+  <div class="col-md-8">
+    <label class=" control-label">
+      {{detail.comment}} 
+      </label>    
+  </div>
+</div>
+
+<!-- Button -->
+<div class="form-group">
+  <label class="col-md-2 control-label" for="singlebutton"></label>
+  <div class="col-md-8">
+    <a class="btn btn-primary afr btn-xs" ui-sref="requireps.list()">Return</a>
+  </div>
+  </div> 
+
+</fieldset>
+
+</form>
+
+<style type="text/css">
+.marn60{margin-bottom: 30px;}
+.afr{float:right}
+</style>
