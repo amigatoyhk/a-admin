@@ -672,8 +672,8 @@
 							$state.go('products.list');
 						});
 					} else {
-						// if successful, bind success message to message
-						layer.alert('Update fail', {
+						// if not successful, bind fail message to message
+						layer.alert(data.msg, {
 							icon: 2
 						});
 					}
