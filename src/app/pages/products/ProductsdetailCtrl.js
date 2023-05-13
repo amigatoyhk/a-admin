@@ -34,6 +34,8 @@
 			$scope.detail.attr = {};
 			$scope.detail.attr.optlist = [];
 			$scope.detail.attr.attrlist = [];
+			$scope.detail.wholesaleprice=[];
+			$scope.detail.wholesale_status=0;
 		}
 		//配置ueditor
 		$scope.config = {
@@ -118,6 +120,52 @@
 			$scope.showimagelist = true;
 
 		}
+		//add wholeprice item
+		$scope.addwholesaleprice=function(){
+			if(!$scope.detail.wholesaleprice){
+				$scope.detail.wholesaleprice=[];
+			}
+			var nitem={};
+			nitem.discount_id=0;
+			nitem.discount_price='';
+			nitem.discount_qty='';
+			nitem.discount_status=1;
+			$scope.detail.wholesaleprice.push(nitem);
+		};
+		//delete wholesaleprice item
+		$scope.deletewholeprice=function(idx){
+			
+			// if($scope.detail.wholesaleprice[idx].discount_id){
+			// 	var index=layer.load(1);
+			// 	$http({
+			// 		method: "delete",
+			// 		url: $scope.app.host + "/Products/delwholesaleprice/",
+			// 		data: {
+			// 			discount_id: $scope.detail.wholesaleprice[idx].discount_id,	
+			// 		},
+			// 		headers: {
+			// 			'Content-Type': 'application/x-www-form-urlencoded'
+			// 		},
+			// 		transformRequest: function(obj) {
+			// 			var str = [];
+			// 			for (var s in obj) {
+			// 				str.push(encodeURIComponent(s) + "=" + encodeURIComponent(obj[s]));
+			// 			}
+			// 			return str.join("&");
+			// 		}
+			// 	}).success(function(response) {
+			// 		layer.close(index);
+			// 		if (response.status) { //success
+			// 			$scope.detail.wholesaleprice.splice(idx,1);
+			// 		} else {
+			// 			layer.alert('delete fail');
+			// 		}
+			// 	});
+			// }else{
+			$scope.detail.wholesaleprice.splice(idx,1);
+		// }
+	}
+
 		$scope.deleteimage = function(idx,pid) {
 			var index=layer.load(1);
 			$http({
@@ -656,8 +704,13 @@
 						// if not successful, bind errors to error variables
 
 						layer.alert('update success', {
-							btn: ['ok', 'go list', 'go list'] //可以无限个按钮
+							btn: ['ok', 'reflash', 'go list'] //可以无限个按钮
 								,
+							btn2: function(index, layero) {
+									
+								$state.go($state.current, {}, {reload: true}); 
+							},	
+
 							btn3: function(index, layero) {
 								console.log(3);
 								$state.go('products.list');

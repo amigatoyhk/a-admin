@@ -38,7 +38,24 @@
     
   </div>
 </div>
-
+<div class="form-group">
+  <label class="col-md-2 control-label" for="singlebutton">Wholesale status</label>
+  <div class="col-md-8">
+<ba-switcher switcher-style="primary" switcher-value="detail.wholesale_status"></ba-switcher>
+</div>
+</div>
+<!--Product price by quantity-->
+<div class="form-group" ng-show="detail.wholesale_status==1">
+<label class="col-md-2 control-label" for="product_price">Wholesale Price <button type="button" class="btn btn-success btn-circle btn-xl btn-sm" ng-click="addwholesaleprice()">+</button></label>
+<div class="col-md-8">
+<div ng-repeat="item in detail.wholesaleprice track by $index">
+<div class="col-md-10" >  
+Quantity:<input type="text" min="2" width="30px" name="discount[quantity][{{item.discount_id}}]" ng-model="item.discount_qty" /> price:<input type="text" width="30px" ng-model="item.discount_price" name="discount[price][{{item.discount_id}}]" />
+</div>
+<button class="col-md-1 btn btn-success btn-circle btn-xl btn-sm" ng-click="deletewholeprice($index)">-</button>
+</div>
+</div>
+</div>
 <!-- Text input-->
 
 
