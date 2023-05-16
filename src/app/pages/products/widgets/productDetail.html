@@ -120,6 +120,13 @@ Quantity:<input type="text" min="2" width="30px" name="discount[quantity][{{item
   <input id="products_sort_order" name="products_sort_order" placeholder="Sort Order" class="form-control input-md" type="number" string-to-number max="99999" min="0" ng-model="detail.products_sort_order" />    
   </div>
 </div>
+<!--product min order require-->
+<div class="form-group">
+  <label class="col-md-2 control-label" for="products_quantity_order_min">Product Qty Minimum</label>  
+  <div class="col-md-8">
+  <input id="products_quantity_order_min" name="products_quantity_order_min" placeholder="Product Qty Minimum" class="form-control input-md" type="number" string-to-number max="99999" min="0" ng-model="detail.products_quantity_order_min" />    
+  </div>
+</div>
 
 
 <!-- Text input-->
