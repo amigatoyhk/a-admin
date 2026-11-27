@@ -7,29 +7,14 @@ var conf = require('./conf');
 var browserSync = require('browser-sync');
 
 var $ = require('gulp-load-plugins')();
+var sass = require('gulp-sass')(require('sass'));
 
 var wiredep = require('wiredep').stream;
 var _ = require('lodash');
 
-gulp.task('styles-reload', ['styles'], function () {
-  return buildStyles()
-    .pipe(browserSync.stream());
-});
-
-gulp.task('styles', function () {
-  return buildStyles();
-});
-
-gulp.task('stylesAuth', function () {
-  return buildSingleScss(path.join(conf.paths.src, '/sass/auth.scss'));
-});
-gulp.task('styles404', function () {
-  return buildSingleScss(path.join(conf.paths.src, '/sass/404.scss'));
-});
-
 var buildStyles = function () {
   var sassOptions = {
-    style: 'expanded'
+    outputStyle: 'expanded'
   };
 
   var injectFiles = gulp.src([
@@ -37,11 +22,11 @@ var buildStyles = function () {
     '!' + path.join(conf.paths.src, '/sass/theme/conf/**/*.scss'),
     '!' + path.join(conf.paths.src, '/sass/404.scss'),
     '!' + path.join(conf.paths.src, '/sass/auth.scss')
-  ], {read: false});
+  ], { read: false, allowEmpty: true });
 
   var injectOptions = {
     transform: function (filePath) {
-      filePath = filePath.replace(conf.paths.src + '/sass/', '');
+      filePath = filePath.replace(/\\/g, '/').replace(conf.paths.src + '/sass/', '');
       return '@import "' + filePath + '";';
     },
     starttag: '// injector',
@@ -51,11 +36,11 @@ var buildStyles = function () {
 
   return gulp.src([
     path.join(conf.paths.src, '/sass/main.scss')
-  ])
+  ], { base: path.join(conf.paths.src, 'sass') })
     .pipe($.inject(injectFiles, injectOptions))
     .pipe(wiredep(_.extend({}, conf.wiredep)))
     .pipe($.sourcemaps.init())
-    .pipe($.sass(sassOptions)).on('error', conf.errorHandler('Sass'))
+    .pipe(sass(sassOptions)).on('error', conf.errorHandler('Sass'))
     .pipe($.autoprefixer()).on('error', conf.errorHandler('Autoprefixer'))
     .pipe($.sourcemaps.write())
     .pipe(gulp.dest(path.join(conf.paths.tmp, '/serve/app/')));
@@ -63,11 +48,28 @@ var buildStyles = function () {
 
 var buildSingleScss = function (paths) {
   var sassOptions = {
-    style: 'expanded'
+    outputStyle: 'expanded'
   };
 
-  return gulp.src([paths])
-    .pipe($.sass(sassOptions)).on('error', conf.errorHandler('Sass'))
+  return gulp.src([paths], { base: path.join(conf.paths.src, 'sass') })
+    .pipe(sass(sassOptions)).on('error', conf.errorHandler('Sass'))
     .pipe($.autoprefixer()).on('error', conf.errorHandler('Autoprefixer'))
     .pipe(gulp.dest(path.join(conf.paths.tmp, '/serve/app/')));
 };
+
+gulp.task('styles', function () {
+  return buildStyles();
+});
+
+gulp.task('styles-reload', gulp.series('styles', function () {
+  return buildStyles()
+    .pipe(browserSync.stream());
+}));
+
+gulp.task('stylesAuth', function () {
+  return buildSingleScss(path.join(conf.paths.src, '/sass/auth.scss'));
+});
+
+gulp.task('styles404', function () {
+  return buildSingleScss(path.join(conf.paths.src, '/sass/404.scss'));
+});

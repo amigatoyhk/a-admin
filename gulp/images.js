@@ -12,7 +12,6 @@ gulp.task('copyVendorImages', function () {
       path.join(conf.wiredep.directory, '**/ionrangeslider/img/**/*'),
       path.join(conf.wiredep.directory, '**/jstree/dist/themes/**/*'),
       path.join(conf.wiredep.directory, '**/leaflet/dist/images/**/*')
-    ])
+    ], { allowEmpty: true })
     .pipe(gulp.dest(path.join(conf.paths.tmp, 'serve', '/assets/img/theme/vendor')));
 });
-

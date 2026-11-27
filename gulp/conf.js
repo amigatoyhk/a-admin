@@ -1,15 +1,13 @@
 /**
  *  This file contains the variables used in other gulp files
  *  which defines tasks
- *  By design, we only put there very generic config values
- *  which are used in several places to keep good readability
- *  of the tasks
  */
 
-var gutil = require('gulp-util');
+var log = require('fancy-log');
+var chalk = require('chalk');
 
 /**
- *  The main paths of your project handle these with care
+ *  The main paths of your project
  */
 exports.paths = {
   src: 'src',
@@ -20,9 +18,7 @@ exports.paths = {
 };
 
 /**
- *  Wiredep is the lib which inject bower dependencies in your project
- *  Mainly used to inject script tags in the index.html but also used
- *  to inject css preprocessor deps and js files in karma
+ *  Wiredep config
  */
 exports.wiredep = {
   exclude: [/\/bootstrap\.js$/, /\/bootstrap-sass\/.*\.js/, /\/require\.js/],
@@ -36,8 +32,8 @@ exports.errorHandler = function(title) {
   'use strict';
 
   return function(err) {
-    gutil.log(gutil.colors.red('[' + title + ']'), err.toString(),{ showStack: true });
-    console.log(err);
+    log(chalk.red('[' + title + ']'), err.toString());
+    console.error(err);
     this.emit('end');
   };
 };

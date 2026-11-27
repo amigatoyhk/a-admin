@@ -1,0 +1,10 @@
+node_modules
+bower_components
+.tmp
+release
+dev-release
+.git
+.gitignore
+*.log
+package-lock.json.bak
+docs
