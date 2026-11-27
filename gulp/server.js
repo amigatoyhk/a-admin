@@ -22,11 +22,17 @@ function browserSyncInit(baseDir, browser) {
     routes: routes
   };
 
+  var port = parseInt(process.env.PORT, 10) || 4000;
+
   browserSync.instance = browserSync.init({
     startPath: '/',
     server: server,
     browser: browser,
-    ghostMode: false
+    ghostMode: false,
+    port: port,
+    ui: {
+      port: port + 1
+    }
   });
 }
 
