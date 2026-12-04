@@ -69,7 +69,10 @@ export default {
     }
 
     // 4. Serve static frontend assets from ./release.
-    const assetResponse = await env.ASSETS.fetch(request);
+    const assetRequest = url.pathname === '/'
+      ? new Request(new URL('/index.html', url.origin), request)
+      : request;
+    const assetResponse = await env.ASSETS.fetch(assetRequest);
     return withSecurityHeaders(assetResponse);
   },
 };

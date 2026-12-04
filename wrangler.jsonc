@@ -10,6 +10,7 @@
   "assets": {
     "directory": "./release",
     "binding": "ASSETS",
+    "html_handling": "none",
     // Run the Worker before serving static assets so Cloudflare Access JWT
     // verification protects both static files and proxied backend routes.
     "run_worker_first": true
