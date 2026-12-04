@@ -42,7 +42,7 @@
       "workers_dev": false,
       "preview_urls": false,
       "routes": [
-        { "pattern": "haofangyuan.amigatoy.com", "custom_domain": true }
+        { "pattern": "haofangyuan.amigatoy.com/*", "zone_name": "amigatoy.com" }
       ],
       "vars": {
         "BACKEND_ORIGIN": "https://api.amigatoy.com",
