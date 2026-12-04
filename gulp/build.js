@@ -115,6 +115,6 @@ gulp.task('clean', function () {
 
 gulp.task('build', gulp.series(
   'clean',
-  gulp.parallel('html', 'fonts', 'other', 'authjs'),
-  'copyjslib'
+  gulp.parallel('html', 'fonts', 'other'),
+  gulp.parallel('authjs', 'copyjslib')
 ));
