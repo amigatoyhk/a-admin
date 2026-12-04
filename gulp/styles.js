@@ -14,7 +14,9 @@ var _ = require('lodash');
 
 var buildStyles = function () {
   var sassOptions = {
-    outputStyle: 'expanded'
+    outputStyle: 'expanded',
+    quietDeps: true,
+    silenceDeprecations: ['legacy-js-api', 'import', 'global-builtin', 'color-functions', 'slash-div']
   };
 
   var injectFiles = gulp.src([
@@ -48,7 +50,9 @@ var buildStyles = function () {
 
 var buildSingleScss = function (paths) {
   var sassOptions = {
-    outputStyle: 'expanded'
+    outputStyle: 'expanded',
+    quietDeps: true,
+    silenceDeprecations: ['legacy-js-api', 'import', 'global-builtin', 'color-functions', 'slash-div']
   };
 
   return gulp.src([paths], { base: path.join(conf.paths.src, 'sass') })

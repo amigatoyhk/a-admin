@@ -1,0 +1,54 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "a-admin",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-01-01",
+  // Disable *.workers.dev and preview URLs so traffic cannot bypass
+  // Cloudflare Access policies attached to your custom domains.
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./release",
+    "binding": "ASSETS",
+    // Run the Worker before serving static assets so Cloudflare Access JWT
+    // verification protects both static files and proxied backend routes.
+    "run_worker_first": true
+  },
+  // Local dev defaults (override secrets in .dev.vars; never commit .dev.vars).
+  "vars": {
+    "BACKEND_ORIGIN": "http://127.0.0.1:8090",
+    "CF_ACCESS_TEAM_DOMAIN": "",
+    "CF_ACCESS_AUD": "",
+    "ALLOW_UNAUTHENTICATED_DEV": "false"
+  },
+  "env": {
+    "staging": {
+      "name": "a-admin-staging",
+      "workers_dev": false,
+      "preview_urls": false,
+      // Uncomment and replace with your staging admin domain:
+      // "routes": [
+      //   { "pattern": "admin.staging.yourdomain.com", "custom_domain": true }
+      // ],
+      "vars": {
+        "BACKEND_ORIGIN": "https://blackadmin-staging-internal.yourdomain.com",
+        "CF_ACCESS_TEAM_DOMAIN": "https://YOUR_TEAM.cloudflareaccess.com",
+        "CF_ACCESS_AUD": "REPLACE_WITH_STAGING_ACCESS_AUD"
+      }
+    },
+    "production": {
+      "name": "a-admin-production",
+      "workers_dev": false,
+      "preview_urls": false,
+      // Uncomment and replace with your production admin domain:
+      // "routes": [
+      //   { "pattern": "admin.yourdomain.com", "custom_domain": true }
+      // ],
+      "vars": {
+        "BACKEND_ORIGIN": "https://blackadmin-internal.yourdomain.com",
+        "CF_ACCESS_TEAM_DOMAIN": "https://YOUR_TEAM.cloudflareaccess.com",
+        "CF_ACCESS_AUD": "REPLACE_WITH_PRODUCTION_ACCESS_AUD"
+      }
+    }
+  }
+}
