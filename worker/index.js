@@ -132,6 +132,10 @@ async function proxyToBackend(request, url, env, accessEmail) {
   if (env.ORIGIN_SECRET) {
     upstreamHeaders.set('X-Origin-Secret', env.ORIGIN_SECRET);
   }
+  if (env.CF_ACCESS_SERVICE_CLIENT_ID && env.CF_ACCESS_SERVICE_CLIENT_SECRET) {
+    upstreamHeaders.set('CF-Access-Client-Id', env.CF_ACCESS_SERVICE_CLIENT_ID);
+    upstreamHeaders.set('CF-Access-Client-Secret', env.CF_ACCESS_SERVICE_CLIENT_SECRET);
+  }
   if (accessEmail) {
     upstreamHeaders.set('X-Access-Authenticated-Email', accessEmail);
   }

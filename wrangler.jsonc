@@ -40,14 +40,13 @@
       "name": "a-admin-production",
       "workers_dev": false,
       "preview_urls": false,
-      // Uncomment and replace with your production admin domain:
-      // "routes": [
-      //   { "pattern": "admin.yourdomain.com", "custom_domain": true }
-      // ],
+      "routes": [
+        { "pattern": "haofangyuan.amigatoy.com", "custom_domain": true }
+      ],
       "vars": {
-        "BACKEND_ORIGIN": "https://blackadmin-internal.yourdomain.com",
-        "CF_ACCESS_TEAM_DOMAIN": "https://YOUR_TEAM.cloudflareaccess.com",
-        "CF_ACCESS_AUD": "REPLACE_WITH_PRODUCTION_ACCESS_AUD"
+        "BACKEND_ORIGIN": "https://api.amigatoy.com",
+        "CF_ACCESS_TEAM_DOMAIN": "https://amigatoy.cloudflareaccess.com",
+        "CF_ACCESS_AUD": "402879f9dfe60b900dd6d75f0f647cba91e2080c2570767de69ae127199d25ca"
       }
     }
   }
