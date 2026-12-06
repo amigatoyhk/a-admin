@@ -1,0 +1,39 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "a-admin: serve",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "npm run dev",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "a-admin: serve and debug in Chrome",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "npm run dev",
+            "cwd": "${workspaceFolder}",
+            "serverReadyAction": {
+                "action": "debugWithChrome",
+                "pattern": "Local:\\s+(https?://localhost:\\d+)",
+                "uriFormat": "%s",
+                "webRoot": "${workspaceFolder}/src"
+            }
+        },
+        {
+            "name": "a-admin: Chrome (localhost:4000)",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:4000",
+            "webRoot": "${workspaceFolder}/src"
+        },
+        {
+            "name": "a-admin: serve production build",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "npm run serve:dist",
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}
