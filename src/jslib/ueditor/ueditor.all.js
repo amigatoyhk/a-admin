@@ -6845,21 +6845,27 @@ var fillCharReg = new RegExp(domUtils.fillChar, 'g');
 
             var me = this;
             me.fireEvent('destroy');
-            var container = me.container.parentNode;
+            var container = me.container && me.container.parentNode;
             var textarea = me.textarea;
-            if (!textarea) {
-                textarea = document.createElement('textarea');
-                container.parentNode.insertBefore(textarea, container);
-            } else {
-                textarea.style.display = ''
-            }
+            if (container && container.parentNode) {
+                if (!textarea) {
+                    textarea = document.createElement('textarea');
+                    container.parentNode.insertBefore(textarea, container);
+                } else {
+                    textarea.style.display = ''
+                }
 
-            textarea.style.width = me.iframe.offsetWidth + 'px';
-            textarea.style.height = me.iframe.offsetHeight + 'px';
-            textarea.value = me.getContent();
-            textarea.id = me.key;
-            container.innerHTML = '';
-            domUtils.remove(container);
+                if (me.iframe) {
+                    textarea.style.width = me.iframe.offsetWidth + 'px';
+                    textarea.style.height = me.iframe.offsetHeight + 'px';
+                }
+                if (me.body) {
+                    textarea.value = me.getContent();
+                }
+                textarea.id = me.key;
+                container.innerHTML = '';
+                domUtils.remove(container);
+            }
             var key = me.key;
             //trace:2004
             for (var p in me) {
@@ -29551,6 +29557,9 @@ UE.registerUI('message', function(editor) {
     });
 
     me.addListener('showmessage', function(type, opt){
+        if (!holder) {
+            return;
+        }
         opt = utils.isString(opt) ? {
             'content': opt
         } : opt;
@@ -29570,6 +29579,9 @@ UE.registerUI('message', function(editor) {
     });
 
     me.addListener('updatemessage',function(type, id, opt){
+        if (!holder) {
+            return;
+        }
         opt = utils.isString(opt) ? {
             'content': opt
         } : opt;
@@ -29584,11 +29596,16 @@ UE.registerUI('message', function(editor) {
     });
 
     function updateHolderPos(){
+        if (!holder) {
+            return;
+        }
         var toolbarbox = me.ui.getDom('toolbarbox');
         if (toolbarbox) {
             holder.style.top = toolbarbox.offsetHeight + 3 + 'px';
         }
-        holder.style.zIndex = Math.max(me.options.zIndex, me.iframe.style.zIndex) + 1;
+        if (me.iframe) {
+            holder.style.zIndex = Math.max(me.options.zIndex, me.iframe.style.zIndex) + 1;
+        }
     }
 
 });
@@ -29597,10 +29614,17 @@ UE.registerUI('message', function(editor) {
 // adapter/autosave.js
 UE.registerUI('autosave', function(editor) {
     var timer = null,uid = null;
+    editor.on('destroy', function(){
+        clearTimeout(timer);
+        timer = null;
+    });
     editor.on('afterautosave',function(){
         clearTimeout(timer);
 
         timer = setTimeout(function(){
+            if (!editor.ui) {
+                return;
+            }
             if(uid){
                 editor.trigger('hidemessage',uid);
             }

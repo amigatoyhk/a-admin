@@ -381,7 +381,7 @@ Quantity:<input type="text" min="2" width="30px" name="discount[quantity][{{item
 
                             <td>{{sitem.products_options_values_name}}</td>
                             <td>{{sitem.products_options_types_name}}</td>
-                            <td><img ng-if="sitem.fullimage!=null" src="{{sitem.fullimage}}" width="100px" height="100px" /></td>
+                            <td><img ng-if="sitem.fullimage!=null" ng-src="{{sitem.fullimage}}" width="100px" height="100px" /></td>
                             <td>
                             
                               <ba-switcher switcher-style="primary" switcher-value="sitem.attributes_status" switcherexe="changestatus(sitem.products_attributes_id,!sitem.attributes_status)"></ba-switcher>
@@ -425,8 +425,6 @@ Quantity:<input type="text" min="2" width="30px" name="discount[quantity][{{item
 </div>
 
 <!--attributor end-->
-<script type="text/javascript" src="../jslib/ueditor/ueditor.config.js"></script>
-<script type="text/javascript" src="../jslib/ueditor/ueditor.all.js"></script>
 
 <style type="text/css">
 .marn60{margin-bottom: 30px;}

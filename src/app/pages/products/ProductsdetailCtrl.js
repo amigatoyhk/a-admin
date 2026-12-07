@@ -39,10 +39,21 @@
 		}
 		//配置ueditor
 		$scope.config = {
-			serverUrl: $localStorage.ueapi,
+			UEDITOR_HOME_URL: '/jslib/ueditor/',
+			langPath: '/jslib/ueditor/lang/',
+			themePath: '/jslib/ueditor/themes/',
+			serverUrl: $localStorage.ueapi || ($scope.app && $scope.app.ueapi) || '/ueapi/',
 			auth: auth,
 			catchRemoteImageEnable:true
 		};
+
+		$scope.$on('$destroy', function() {
+			if (window.UE && UE.delEditor) {
+				try {
+					UE.delEditor('product_description');
+				} catch (e) {}
+			}
+		});
 
 		$scope.ready = function(editor) { //编辑器加载完毕
 			editor.execCommand('serverparam', function(editor) {

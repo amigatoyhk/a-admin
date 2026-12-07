@@ -10,8 +10,8 @@ var $ = require('gulp-load-plugins')();
 
 gulp.task('partials', function () {
   return gulp.src([
-    path.join(conf.paths.src, '/app/**/*.html'),
-    path.join(conf.paths.tmp, '/serve/app/**/*.html')
+    path.posix.join(conf.paths.src.replace(/\\/g, '/'), 'app/**/*.html'),
+    path.posix.join(conf.paths.tmp.replace(/\\/g, '/'), 'serve/app/**/*.html')
   ], { allowEmpty: true })
     .pipe($.htmlmin({
       collapseWhitespace: true,
