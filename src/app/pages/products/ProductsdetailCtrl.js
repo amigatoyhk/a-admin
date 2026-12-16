@@ -42,7 +42,8 @@
 			UEDITOR_HOME_URL: '/jslib/ueditor/',
 			langPath: '/jslib/ueditor/lang/',
 			themePath: '/jslib/ueditor/themes/',
-			serverUrl: $localStorage.ueapi || ($scope.app && $scope.app.ueapi) || '/ueapi/',
+			serverUrl: ($scope.app && $scope.app.ueapi) ||
+				($localStorage.ueapi && !/^https?:\/\//i.test($localStorage.ueapi) ? $localStorage.ueapi : '/ueapi/'),
 			auth: auth,
 			catchRemoteImageEnable:true
 		};

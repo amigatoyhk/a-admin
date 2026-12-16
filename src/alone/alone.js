@@ -26,7 +26,8 @@ app.run(function($rootScope, $http, $state, $stateParams, $localStorage, $window
     
     $rootScope.app = response;
     $localStorage.host=response.host;
-     $localStorage.fileapi=response.fileapi;
+    $localStorage.fileapi=response.fileapi;
+    $localStorage.ueapi=response.ueapi;
     var authtoken = $localStorage.auth;
 
 

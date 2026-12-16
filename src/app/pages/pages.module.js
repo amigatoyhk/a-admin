@@ -41,6 +41,15 @@
       },
     }).success(function(response) {
       $rootScope.app = response;
+      if (response.host) {
+        $localStorage.host = response.host;
+      }
+      if (response.fileapi) {
+        $localStorage.fileapi = response.fileapi;
+      }
+      if (response.ueapi) {
+        $localStorage.ueapi = response.ueapi;
+      }
          $http({
       method: "GET",
       url: $rootScope.app.host+"/Auth/info",

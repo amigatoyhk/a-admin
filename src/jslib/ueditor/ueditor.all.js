@@ -8254,7 +8254,7 @@ UE.ajax = function() {
         };
          console.log(ajaxOpts.auth);
         if(ajaxOpts.auth){
-           xhr.setRequestHeader('Authorization', auth);
+           xhr.setRequestHeader('Authorization', ajaxOpts.auth);
         }
         if (method == "POST") {
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
@@ -23828,7 +23828,7 @@ UE.plugin.register('autoupload', function (){
             errorHandler(me.getLang('autoupload.exceedTypeError'));
             return;
         }
-var auth=me.getOpt(auth);
+        var auth = me.getOpt('auth');
         /* 创建Ajax并提交 */
         var xhr = new XMLHttpRequest(),
             fd = new FormData(),
@@ -24574,7 +24574,7 @@ UE.plugin.register('simpleupload', function (){
 
                 /* 判断后端配置是否没有加载成功 */
                 if (!me.getOpt('imageActionName')) {
-                    errorHandler(me.getLang('autoupload.errorLoadConfig'));
+                    showErrorLoader(me.getLang('simpleupload.errorLoadConfig'));
                     return;
                 }
                 // 判断文件格式是否错误
@@ -24590,39 +24590,41 @@ UE.plugin.register('simpleupload', function (){
                 // form.submit();
                 
                 var formdata = new FormData(form);
-var arr,reg=new RegExp("(^| )_token=([^;]*)(;|$)");
-
-var myForm = document.getElementById("myForm");
-var xhr= new XMLHttpRequest();
-var auth= me.getOpt('auth');
-xhr.open("POST", me.getOpt('serverUrl')+'?actions=uploadimage&auth='+auth, true);
-xhr.onreadystatechange = function() {
-    if (xhr.readyState === 4)
-        if ((xhr.status >=200 && xhr.status < 300) || xhr.status == 304)
-            alert(xhr.responseText);
-}
-xhr.send(formdata);
-
-xhr.onreadystatechange = function () {
-    if(xhr.readyState == 4) {
-        console.log(xhr.responseText);
-        var response = JSON.parse(xhr.responseText);
-        console.log(me.options.imageUrlPrefix);
-        if(response.state =='SUCCESS'){
-            var link=me.options.imageUrlPrefix+response.url;
-            loader = me.document.getElementById(loadingId);
-            loader.setAttribute('src', link);
-            loader.setAttribute('_src', link);
-            loader.setAttribute('title', response.title || '');
-            loader.setAttribute('alt', response.original || '');
-            loader.removeAttribute('id');
-            domUtils.removeClasses(loader, 'loadingclass');
-        }else
-        {
-            showErrorLoader && showErrorLoader(response.state);
-        }
-    }
-}
+                var xhr = new XMLHttpRequest();
+                var auth = me.getOpt('auth');
+                var uploadUrl = imageActionUrl + (imageActionUrl.indexOf('?') == -1 ? '?' : '&') + (params ? params : (auth ? 'auth=' + encodeURIComponent(auth) : ''));
+                xhr.open("POST", utils.formatUrl(uploadUrl), true);
+                if (auth) {
+                    xhr.setRequestHeader('Authorization', auth);
+                }
+                xhr.onreadystatechange = function () {
+                    if (xhr.readyState == 4) {
+                        try {
+                            if (xhr.status < 200 || xhr.status >= 300) {
+                                showErrorLoader && showErrorLoader(me.getLang('simpleupload.loadError'));
+                                return;
+                            }
+                            var response = JSON.parse(xhr.responseText);
+                            if (response.state == 'SUCCESS' && response.url) {
+                                var link = (me.options.imageUrlPrefix || '') + response.url;
+                                var loader = me.document.getElementById(loadingId);
+                                loader.setAttribute('src', link);
+                                loader.setAttribute('_src', link);
+                                loader.setAttribute('title', response.title || '');
+                                loader.setAttribute('alt', response.original || '');
+                                loader.removeAttribute('id');
+                                domUtils.removeClasses(loader, 'loadingclass');
+                            } else {
+                                showErrorLoader && showErrorLoader(response.state || me.getLang('simpleupload.loadError'));
+                            }
+                        } catch (er) {
+                            showErrorLoader && showErrorLoader(me.getLang('simpleupload.loadError'));
+                        } finally {
+                            form.reset();
+                        }
+                    }
+                };
+                xhr.send(formdata);
 
 
             });
