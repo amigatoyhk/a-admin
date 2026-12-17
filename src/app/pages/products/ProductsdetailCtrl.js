@@ -36,7 +36,106 @@
 			$scope.detail.attr.attrlist = [];
 			$scope.detail.wholesaleprice=[];
 			$scope.detail.wholesale_status=0;
+			$scope.detail.special_status = false;
+			$scope.detail.specials_id = 0;
+			$scope.detail.specials_price = '';
+			$scope.detail.specials_date_available = '';
+			$scope.detail.specials_expires_date = '';
+			$scope.detail.specials_state = 'none';
+		} else {
+			$scope.detail.special_status = !!$scope.detail.special_status;
+			if ($scope.detail.specials_price === undefined || $scope.detail.specials_price === null) {
+				$scope.detail.specials_price = '';
+			}
+			if (!$scope.detail.specials_state) {
+				$scope.detail.specials_state = 'none';
+			}
 		}
+
+		function parseSpecialDate(str) {
+			if (!str || str === '0001-01-01' || str === '0001-01-01 00:00:00') {
+				return null;
+			}
+			var clean = String(str).trim().slice(0, 10);
+			var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(clean);
+			if (!match) {
+				return null;
+			}
+			var year = parseInt(match[1], 10);
+			var month = parseInt(match[2], 10) - 1;
+			var day = parseInt(match[3], 10);
+			var dt = new Date(year, month, day);
+			if (dt.getFullYear() !== year || dt.getMonth() !== month || dt.getDate() !== day) {
+				return null;
+			}
+			return dt;
+		}
+
+		function formatSpecialDate(val) {
+			if (!val) {
+				return '';
+			}
+			if (val instanceof Date) {
+				if (isNaN(val.getTime())) {
+					return '';
+				}
+				var y = val.getFullYear();
+				var m = val.getMonth() + 1;
+				var d = val.getDate();
+				return y + '-' + (m < 10 ? '0' + m : m) + '-' + (d < 10 ? '0' + d : d);
+			}
+			var clean = String(val).trim().slice(0, 10);
+			if (clean === '0001-01-01') {
+				return '';
+			}
+			return clean;
+		}
+
+		$scope.specialDateOptions = {
+			showWeeks: false
+		};
+		$scope.specialDatePopups = {
+			available: false,
+			expires: false
+		};
+		$scope.specialDates = {
+			available: parseSpecialDate($scope.detail.specials_date_available),
+			expires: parseSpecialDate($scope.detail.specials_expires_date)
+		};
+		$scope.openSpecialDate = function(field) {
+			$scope.specialDatePopups[field] = true;
+		};
+		$scope.clearSpecialDate = function(field) {
+			$scope.specialDates[field] = null;
+			if (field === 'available') {
+				$scope.detail.specials_date_available = '';
+				if ($scope.productForm && $scope.productForm.specials_date_available) {
+					$scope.productForm.specials_date_available.$setValidity('date', true);
+				}
+			} else {
+				$scope.detail.specials_expires_date = '';
+				if ($scope.productForm && $scope.productForm.specials_expires_date) {
+					$scope.productForm.specials_expires_date.$setValidity('date', true);
+				}
+			}
+		};
+		$scope.getSpecialPricePreview = function() {
+			if (!$scope.detail || !$scope.detail.special_status) {
+				return null;
+			}
+			var raw = ($scope.detail.specials_price === undefined || $scope.detail.specials_price === null) ?
+				'' :
+				String($scope.detail.specials_price).trim();
+			if (!raw || raw.slice(-1) !== '%') {
+				return null;
+			}
+			var pct = parseFloat(raw.slice(0, -1));
+			var base = parseFloat($scope.detail.products_price);
+			if (isNaN(pct) || isNaN(base) || pct <= 0 || pct >= 100 || base <= 0) {
+				return null;
+			}
+			return (base - (pct / 100) * base).toFixed(2);
+		};
 		//配置ueditor
 		$scope.config = {
 			UEDITOR_HOME_URL: '/jslib/ueditor/',
@@ -695,6 +794,64 @@
 		 * @return    {[type]}    [description]
 		 */
 		$scope.processForm = function() {
+			var availableStr = formatSpecialDate($scope.specialDates.available);
+			var expiresStr = formatSpecialDate($scope.specialDates.expires);
+
+			if ($scope.detail.special_status) {
+				var rawSpecial = ($scope.detail.specials_price === undefined || $scope.detail.specials_price === null) ?
+					'' :
+					String($scope.detail.specials_price).trim();
+				if (!rawSpecial) {
+					layer.alert('Special price is required', { icon: 2 });
+					return;
+				}
+				var basePrice = parseFloat($scope.detail.products_price);
+				var pricedByAttr = parseInt($scope.detail.products_priced_by_attribute, 10) === 1;
+				var numericSpecial = NaN;
+				if (rawSpecial.slice(-1) === '%') {
+					var pctText = rawSpecial.slice(0, -1).trim();
+					var pctVal = Number(pctText);
+					if (!pctText || isNaN(pctVal) || pctVal <= 0 || pctVal >= 100) {
+						layer.alert('Special percentage must be between 0% and 100%', { icon: 2 });
+						return;
+					}
+					if (!pricedByAttr && (!isNaN(basePrice) && basePrice <= 0)) {
+						layer.alert('Special price must be less than product price', { icon: 2 });
+						return;
+					}
+				} else {
+					numericSpecial = Number(rawSpecial);
+					if (isNaN(numericSpecial) || numericSpecial <= 0) {
+						layer.alert('Special price must be a positive number or percentage', { icon: 2 });
+						return;
+					}
+					if (!pricedByAttr && !isNaN(basePrice) && numericSpecial >= basePrice) {
+						layer.alert('Special price must be less than product price', { icon: 2 });
+						return;
+					}
+				}
+				if ($scope.productForm && $scope.productForm.specials_date_available &&
+					$scope.productForm.specials_date_available.$error &&
+					$scope.productForm.specials_date_available.$error.date) {
+					layer.alert('Available date must be a valid YYYY-MM-DD date', { icon: 2 });
+					return;
+				}
+				if ($scope.productForm && $scope.productForm.specials_expires_date &&
+					$scope.productForm.specials_expires_date.$error &&
+					$scope.productForm.specials_expires_date.$error.date) {
+					layer.alert('Expiry date must be a valid YYYY-MM-DD date', { icon: 2 });
+					return;
+				}
+				if (availableStr && expiresStr && expiresStr < availableStr) {
+					layer.alert('Special expiry date cannot be earlier than available date', { icon: 2 });
+					return;
+				}
+			}
+
+			$scope.detail.special_status = !!$scope.detail.special_status;
+			$scope.detail.specials_date_available = availableStr;
+			$scope.detail.specials_expires_date = expiresStr;
+
 			layer.load(1);
 			$http({
 					method: 'POST',
@@ -712,6 +869,18 @@
 					if (data.status) {
 						$scope.detail.products_id = data.data.products_id;
 						$scope.detail.products_description = data.data.products_description;
+						if (data.data.special_status !== undefined) {
+							$scope.detail.special_status = !!data.data.special_status;
+							$scope.detail.specials_id = data.data.specials_id || 0;
+							$scope.detail.specials_price = (data.data.specials_price !== undefined && data.data.specials_price !== null) ?
+								data.data.specials_price :
+								'';
+							$scope.detail.specials_date_available = data.data.specials_date_available || '';
+							$scope.detail.specials_expires_date = data.data.specials_expires_date || '';
+							$scope.detail.specials_state = data.data.specials_state || 'none';
+							$scope.specialDates.available = parseSpecialDate($scope.detail.specials_date_available);
+							$scope.specialDates.expires = parseSpecialDate($scope.detail.specials_expires_date);
+						}
 						// UE.getEditor('product_description').setContent(data.data.products_description);
 						// if not successful, bind errors to error variables
 

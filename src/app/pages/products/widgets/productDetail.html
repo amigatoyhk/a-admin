@@ -1,4 +1,4 @@
-<form class="form-horizontal" ng-submit="processForm()">
+<form class="form-horizontal" name="productForm" ng-submit="processForm()">
 <fieldset>
 
 <!-- Button -->
@@ -36,6 +36,69 @@
   <div class="col-md-8">
   <input id="product_price" name="product_price" placeholder="PRODUCT PRICE" class="form-control input-md" required="" type="text" ng-model="detail.products_price">
     
+  </div>
+</div>
+
+<!-- Special price toggle -->
+<div class="form-group">
+  <label class="col-md-2 control-label" for="special_status">Special status</label>
+  <div class="col-md-8">
+    <ba-switcher switcher-style="primary" switcher-value="detail.special_status"></ba-switcher>
+    <span class="help-block" ng-if="!detail.special_status && detail.specials_state && detail.specials_state !== 'none' && detail.specials_price !== ''">
+      Previous special: {{detail.specials_price}} ({{detail.specials_state}}<span ng-if="detail.specials_expires_date">, ended {{detail.specials_expires_date}}</span>)
+    </span>
+  </div>
+</div>
+
+<!-- Special price configuration -->
+<div class="form-group" ng-show="detail.special_status==1">
+  <label class="col-md-2 control-label" for="specials_price">Special Price <span class="requirspan">*</span></label>
+  <div class="col-md-8">
+    <div class="panel panel-default" style="margin-bottom: 0;">
+      <div class="panel-body">
+        <div class="form-group">
+          <label class="col-md-3 control-label" for="specials_price">Special Price <span class="requirspan">*</span></label>
+          <div class="col-md-9">
+            <input id="specials_price" name="specials_price" placeholder="e.g. 49.99 or 20%" class="form-control input-md" type="text" ng-model="detail.specials_price" ng-required="detail.special_status==1">
+            <span class="help-block" style="margin-bottom: 0;">
+              Enter a fixed price (e.g. <code>49.99</code>) or a percentage off (e.g. <code>20%</code>).
+              <span ng-if="getSpecialPricePreview() !== null">
+                &mdash; Computed price: <strong>{{getSpecialPricePreview()}}</strong>
+              </span>
+              <span class="label label-success" ng-if="detail.specials_state === 'active'">Active</span>
+              <span class="label label-warning" ng-if="detail.specials_state === 'scheduled'">Scheduled</span>
+              <span class="label label-danger" ng-if="detail.specials_state === 'expired'">Expired</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="form-group datepicker">
+          <label class="col-md-3 control-label" for="specials_date_available">Available Date</label>
+          <div class="col-md-9">
+            <div class="input-group">
+              <input id="specials_date_available" name="specials_date_available" type="text" class="form-control" uib-datepicker-popup="yyyy-MM-dd" datepicker-options="specialDateOptions" ng-model="specialDates.available" is-open="specialDatePopups.available" close-text="Close" placeholder="YYYY-MM-DD (leave empty to start immediately)" />
+              <span class="input-group-btn">
+                <button type="button" class="btn btn-default" ng-click="openSpecialDate('available')"><i class="glyphicon glyphicon-calendar"></i></button>
+                <button type="button" class="btn btn-default" ng-click="clearSpecialDate('available')" ng-if="specialDates.available" title="Clear"><i class="glyphicon glyphicon-remove"></i></button>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group datepicker" style="margin-bottom: 0;">
+          <label class="col-md-3 control-label" for="specials_expires_date">Expiry Date</label>
+          <div class="col-md-9">
+            <div class="input-group">
+              <input id="specials_expires_date" name="specials_expires_date" type="text" class="form-control" uib-datepicker-popup="yyyy-MM-dd" datepicker-options="specialDateOptions" ng-model="specialDates.expires" is-open="specialDatePopups.expires" close-text="Close" placeholder="YYYY-MM-DD (leave empty for no expiration)" />
+              <span class="input-group-btn">
+                <button type="button" class="btn btn-default" ng-click="openSpecialDate('expires')"><i class="glyphicon glyphicon-calendar"></i></button>
+                <button type="button" class="btn btn-default" ng-click="clearSpecialDate('expires')" ng-if="specialDates.expires" title="Clear"><i class="glyphicon glyphicon-remove"></i></button>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 <div class="form-group">
