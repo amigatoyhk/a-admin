@@ -11,7 +11,7 @@
   angular.module('BlurAdmin.service')
     .factory('ProductService', ["$q", "$http", "$localStorage", function($q, $http, $localStorage) {
       var apphost = $localStorage.host;
-      var getproductlist = function(start, number, params,catalogue_id) {
+      var getproductlist = function(start, number, params,catalogue_id,outofstock) {
       	catalogue_id=catalogue_id||0;
         var deferred = $q.defer();
         var promise = deferred.promise;
@@ -44,7 +44,8 @@
           search: serarkey,
           sort: sortkey,
           sortway: sortway,
-          catalogue:catalogue_id
+          catalogue:catalogue_id,
+          outofstock: outofstock ? 1 : 0
         });
 
 
@@ -187,6 +188,25 @@
           });
         return promise;
       };
+      var batchresetquantity = function(arr) {
+        if (!arr || !arr.length) {
+          return $q.reject({ msg: 'no products selected' });
+        }
+        var ids = JSON.stringify(arr);
+        var deferred = $q.defer();
+        var promise = deferred.promise;
+        var data = $.param({
+          ids: ids
+        });
+        $http.post(apphost + "/products/resetquantity/", data)
+          .success(function(data) {
+            deferred.resolve(data);
+          })
+          .error(function(error) {
+            deferred.reject(error);
+          });
+        return promise;
+      };
       /**
        * 删除产品缓存
        * @return {[type]} [description]
@@ -228,6 +248,7 @@
         getproductmodel: getproductmodel,
         deleteproduct:deleteproduct,
         batchdelete:batchdelete,
+        batchresetquantity:batchresetquantity,
         deletecache:deletecache,
       };
 

@@ -34,6 +34,16 @@
           },
          // controller: 'ProductsCtrl'
        
+        }).state('products.outofstock', {
+          url: '/outofstock',
+          templateUrl: 'app/pages/products/smart/outofstock.html',
+          title: 'Out of Stock',
+          sidebarMeta: {
+            order: 105,
+          },
+          data: {
+            outOfStockOnly: true,
+          },
         }).state('products.detail', {
           url: '/detail/:id',
           templateUrl: 'app/pages/products/widgets/productDetail.html',

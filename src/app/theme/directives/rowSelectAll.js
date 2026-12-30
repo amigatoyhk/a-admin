@@ -38,12 +38,12 @@ function rowSelectAll() {
 
         if ((s == a) && s > 0 && a > 0) {
 
-          element.find('input').attr('checked', true);
+          element.find('input').prop('checked', true);
           scope.isAllSelected = false;
 
         } else {
 
-          element.find('input').attr('checked', false);
+          element.find('input').prop('checked', false);
           scope.isAllSelected = true;
 
         }

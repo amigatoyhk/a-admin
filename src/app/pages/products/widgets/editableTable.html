@@ -6,6 +6,7 @@
     </div>
     <div class="panel-body">
         <button ng-click="mc.deletebatchitem()" class="btn btn-danger">Delete choose item</button>
+        <button ng-if="mc.outOfStockOnly" ng-click="mc.resetbatchquantity()" class="btn btn-success">Reset Quantity to 10000</button>
     
    Catelogue: <select ng-options="value.categories_id as value.categories_name group by value.parent for (key,value) in cateloguelist" ng-model="master_categories_id"><option value="">All</option></select>
    <button ng-click="mc.refreshGrid()" class="btn btn-info">Reflash</button>
@@ -27,7 +28,7 @@
       <th st-sort="products_status">Status</th>
       <th st-sort="products_handle">Handle</th>
     </tr>
-    <tr><th colspan="7"><input st-search="" class="form-control" placeholder="global search ..." type="text"/></th></tr>
+    <tr><th colspan="10"><input st-search="" class="form-control" placeholder="global search ..." type="text"/></th></tr>
     </thead>
     <tbody ng-show="!mc.isLoading">
 <tr ng-repeat="row in mc.displayed">
@@ -39,7 +40,7 @@
     <td>{{row.products_model}}</td>
     <td>{{row.products_price}}</td>
     <td>{{row.products_quantity}}</td>
-    <td>{{row.products_status==1 && 'ON'||'OFF'}}</td>
+    <td><span class="label" ng-class="row.products_status==1 ? 'label-success' : 'label-default'">{{row.products_status==1 ? 'ON' : 'OFF'}}</span></td>
     <td><div class="buttons">
         <a class="btn btn-primary editable-table-button btn-xs" ui-sref="products.detail({id:row.products_id})">Edit</a>
         <button class="btn btn-danger editable-table-button btn-xs" ng-click="mc.removeitem(row)">Delete</button>
@@ -49,12 +50,12 @@
     </tbody>
     <tbody ng-show="mc.isLoading">
   <tr>
-    <td colspan="4" class="text-center">Loading ... </td>
+    <td colspan="10" class="text-center">Loading ... </td>
   </tr>
   </tbody>
   <tfoot>
   <tr>
-    <td class="text-center" st-pagination="" st-items-by-page="10" colspan="4">
+    <td class="text-center" st-pagination="" st-items-by-page="10" colspan="10">
     </td>
   </tr>
   </tfoot>

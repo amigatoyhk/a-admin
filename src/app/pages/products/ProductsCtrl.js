@@ -10,7 +10,7 @@
     //ProductsCtrl.$inject = ['$scope', '$filter', 'editableOptions', 'editableThemes','ProductService','Cateloguelistmodel'];
 
   /** @ngInject */
-  function ProductsCtrl($scope, $filter, editableOptions, editableThemes,ProductService) {
+  function ProductsCtrl($scope, $filter, $state, editableOptions, editableThemes, ProductService) {
     // ProductService.getproductlist().then(function(result){
     // //$scope.productlist=result;
     // },function(error){
@@ -22,6 +22,7 @@
     var ctrl = this;
     
     this.displayed = [];
+    this.outOfStockOnly = !!($state.current && $state.current.data && $state.current.data.outOfStockOnly);
 
     $scope.resultnum=0;
 
@@ -34,20 +35,31 @@
       var start = pagination.start || 0; // This is NOT the page number, but the index of item in the list that you want to use to display the table.
       var number = pagination.number || 10; // Number of entries showed per page.
       var catelogue=$scope.master_categories_id;
-      ProductService.getproductlist(start, number, tableState,catelogue).then(function(result) {
+      ProductService.getproductlist(start, number, tableState,catelogue,ctrl.outOfStockOnly).then(function(result) {
 
         if (result.status) {
+          if (result.data.length === 0 && start > 0 && result.recordsTotal > 0) {
+            tableState.pagination.start = 0;
+            ctrl.callServer(tableState);
+            return;
+          }
           // for (var key in result.data) {
           // result.data[key].choose = false;
           //   }
 
           ctrl.displayed = result.data;
+          ctrl.selected = [];
 
           tableState.pagination.numberOfPages = Math.ceil(result.recordsTotal / number); //set the number of pages so the pagination can update
           ctrl.isLoading = false;
           $scope.resultnum=result.recordsFiltered;
           // console.log(ctrl.displayed);
+        } else {
+          ctrl.isLoading = false;
         }
+      }, function() {
+        ctrl.isLoading = false;
+        layer.alert('request failed');
       });
 
 
@@ -98,11 +110,13 @@
       }
 
       layer.confirm('are you sure to delete?', function(index) {
+        layer.close(index);
         layer.load(1);
         console.log(ctrl.selected);
         ProductService.batchdelete(ctrl.selected).then(function(result) {
           layer.closeAll('loading');
           if (result.status) {
+            ctrl.selected = [];
             layer.msg('delete success');
             ctrl.refreshGrid();
             //console.log(ctrl.displayed);
@@ -119,6 +133,37 @@
           } else {
             layer.alert(result.msg);
           }
+        }, function() {
+          layer.closeAll('loading');
+          layer.alert('request failed');
+        });
+      });
+    };
+
+    /**
+     * Batch reset selected products quantity to 10000
+     */
+    this.resetbatchquantity = function() {
+      if (!ctrl.selected || ctrl.selected.length < 1) {
+        layer.msg('Please select at least one product');
+        return;
+      }
+
+      layer.confirm('Are you sure to reset selected products quantity to 10000?', function(index) {
+        layer.close(index);
+        layer.load(1);
+        ProductService.batchresetquantity(ctrl.selected).then(function(result) {
+          layer.closeAll('loading');
+          if (result.status) {
+            ctrl.selected = [];
+            layer.msg('reset quantity success');
+            ctrl.refreshGrid();
+          } else {
+            layer.alert(result.msg || 'reset failed');
+          }
+        }, function() {
+          layer.closeAll('loading');
+          layer.alert('request failed');
         });
       });
     };
