@@ -22,7 +22,39 @@
     var ctrl = this;
     
     this.displayed = [];
+    this.selected = [];
     this.outOfStockOnly = !!($state.current && $state.current.data && $state.current.data.outOfStockOnly);
+
+    function syncSelected() {
+      var ids = [];
+      angular.forEach(ctrl.displayed, function(item) {
+        if (item && item.isSelected) {
+          ids.push(item.products_id);
+        }
+      });
+      ctrl.selected = ids;
+      return ids;
+    }
+
+    function clearSelection() {
+      angular.forEach(ctrl.displayed, function(item) {
+        if (item) {
+          item.isSelected = false;
+        }
+      });
+      ctrl.selected = [];
+    }
+
+    this.syncSelected = syncSelected;
+
+    $scope.$watchCollection(function() {
+      if (!angular.isArray(ctrl.displayed)) {
+        return [];
+      }
+      return ctrl.displayed.map(function(item) {
+        return item && item.isSelected ? item.products_id : null;
+      });
+    }, syncSelected);
 
     $scope.resultnum=0;
 
@@ -105,6 +137,7 @@
      * @return    {[type]}    [description]
      */
     this.deletebatchitem = function() {
+      syncSelected();
       if (!ctrl.selected || ctrl.selected.length < 1) {
         return;
       }
@@ -116,7 +149,7 @@
         ProductService.batchdelete(ctrl.selected).then(function(result) {
           layer.closeAll('loading');
           if (result.status) {
-            ctrl.selected = [];
+            clearSelection();
             layer.msg('delete success');
             ctrl.refreshGrid();
             //console.log(ctrl.displayed);
@@ -144,6 +177,7 @@
      * Batch reset selected products quantity to 10000
      */
     this.resetbatchquantity = function() {
+      syncSelected();
       if (!ctrl.selected || ctrl.selected.length < 1) {
         layer.msg('Please select at least one product');
         return;
@@ -155,7 +189,7 @@
         ProductService.batchresetquantity(ctrl.selected).then(function(result) {
           layer.closeAll('loading');
           if (result.status) {
-            ctrl.selected = [];
+            clearSelection();
             layer.msg('reset quantity success');
             ctrl.refreshGrid();
           } else {
@@ -174,50 +208,26 @@
       }
     };
 
-    this.selected = [];
     // Function to get data for all selected items
     this.selectAll = function(collection) {
-
-      // if there are no items in the 'selected' array, 
-      // push all elements to 'selected'
-      if (ctrl.selected.length === 0) {
-
-        angular.forEach(collection, function(val) {
-
-          ctrl.selected.push(val.products_id);
-
-        });
-
-        // if there are items in the 'selected' array, 
-        // add only those that ar not
-      } else if (ctrl.selected.length > 0 && ctrl.selected.length != ctrl.displayed.length) {
-
-        angular.forEach(collection, function(val) {
-
-          var found = ctrl.selected.indexOf(val.products_id);
-
-          if (found == -1) ctrl.selected.push(val.products_id);
-
-        });
-
-        // Otherwise, remove all items
-      } else {
-
-        ctrl.selected = [];
-
-      }
-
+      syncSelected();
+      var selectAllTarget = ctrl.selected.length < (collection ? collection.length : 0);
+      angular.forEach(collection, function(val) {
+        if (val) {
+          val.isSelected = selectAllTarget;
+        }
+      });
+      syncSelected();
     };
 
     // Function to get data by selecting a single row
     this.select = function(id) {
-
-      var found = ctrl.selected.indexOf(id);
-
-      if (found == -1) ctrl.selected.push(id);
-
-      else ctrl.selected.splice(found, 1);
-
+      angular.forEach(ctrl.displayed, function(item) {
+        if (item && item.products_id === id) {
+          item.isSelected = !item.isSelected;
+        }
+      });
+      syncSelected();
     };
     /**
      * reflash table

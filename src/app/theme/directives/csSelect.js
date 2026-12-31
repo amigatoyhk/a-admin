@@ -12,20 +12,36 @@
             row: '=csSelect'
         },
         link: function (scope, element, attr, ctrl) {
+            var checkbox = element.find('input');
 
-            element.bind('change', function (evt) {
+            element.bind('click', function (evt) {
+                if (!scope.row || evt.target === checkbox[0]) {
+                    return;
+                }
                 scope.$apply(function () {
                     ctrl.select(scope.row, 'multiple');
                 });
             });
 
-            scope.$watch('row.isSelected', function (newValue, oldValue) {
+            checkbox.bind('change', function () {
+                if (!scope.row) {
+                    return;
+                }
+                scope.$apply(function () {
+                    var targetSelected = checkbox.prop('checked');
+                    if (Boolean(scope.row.isSelected) !== targetSelected) {
+                        ctrl.select(scope.row, 'multiple');
+                    }
+                });
+            });
+
+            scope.$watch('row.isSelected', function (newValue) {
                 if (newValue === true) {
                     element.parent().addClass('st-selected');
-                    element.find('input').prop('checked', true);
+                    checkbox.prop('checked', true);
                 } else {
                     element.parent().removeClass('st-selected');
-                    element.find('input').prop('checked', false);
+                    checkbox.prop('checked', false);
                 }
             });
         }

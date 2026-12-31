@@ -13,42 +13,39 @@ function rowSelectAll() {
       all: '=rowSelectAll',
       selected: '='
     },
-    link: function (scope, element, attr) {
+    link: function (scope, element) {
+      var checkbox = element.find('input');
 
-      scope.isAllSelected = false;
+      function updateHeaderState() {
+        var s = angular.isArray(scope.selected) ? scope.selected.length : 0;
+        var a = angular.isArray(scope.all) ? scope.all.length : 0;
 
-      element.bind('click', function (evt) {
-
-        scope.$apply(function () {
-
-          scope.all.forEach(function (val) {
-
-            val.isSelected = scope.isAllSelected;
-
-          });
-
-        });
-
-      });
-
-      scope.$watchCollection('selected', function(newVal) {
-
-        var s = newVal.length;
-        var a = scope.all.length;
-
-        if ((s == a) && s > 0 && a > 0) {
-
-          element.find('input').prop('checked', true);
+        if (s === a && s > 0 && a > 0) {
+          checkbox.prop('checked', true);
           scope.isAllSelected = false;
-
         } else {
-
-          element.find('input').prop('checked', false);
+          checkbox.prop('checked', false);
           scope.isAllSelected = true;
-
         }
+      }
 
+      scope.isAllSelected = true;
+
+      element.bind('click', function () {
+        scope.$apply(function () {
+          if (!angular.isArray(scope.all) || scope.all.length === 0) {
+            checkbox.prop('checked', false);
+            scope.isAllSelected = true;
+            return;
+          }
+          angular.forEach(scope.all, function (val) {
+            val.isSelected = scope.isAllSelected;
+          });
+        });
       });
+
+      scope.$watchCollection('selected', updateHeaderState);
+      scope.$watch('all.length', updateHeaderState);
     }
   };
 }

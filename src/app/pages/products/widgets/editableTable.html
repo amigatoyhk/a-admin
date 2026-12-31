@@ -17,7 +17,7 @@
   <table class="table table-hover" st-pipe="mc.callServer" st-table="mc.displayed" refresh-table>
     <thead>
     <tr class="sortable">
-      <th row-select-all="mc.displayed"  selected="mc.selected" ng-click="mc.selectAll(mc.displayed)"></th>
+      <th row-select-all="mc.displayed" selected="mc.selected"></th>
       <th class="table-id">#</th>
       <th st-sort="products_name">Name</th>
       <th st-sort="products_name">Product id</th>
@@ -32,7 +32,7 @@
     </thead>
     <tbody ng-show="!mc.isLoading">
 <tr ng-repeat="row in mc.displayed">
-  <td cs-select="row" ng-click="mc.select(row.products_id)"></td>
+  <td cs-select="row"></td>
     <td>{{$index+1}}</td>
     <td>{{row.products_name}}</td>
     <td>{{row.products_id}}</td>
